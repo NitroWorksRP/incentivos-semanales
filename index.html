@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitro Works - Incentivos Semanales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(to bottom right, #0f172a, #581c87, #0f172a);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to right, #9333ea, #2563eb);
+            padding: 24px;
+            color: white;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .header-title h1 {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            color: #e9d5ff;
+            font-size: 18px;
+        }
+
+        .employee-count {
+            text-align: right;
+        }
+
+        .count-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-bottom: 4px;
+        }
+
+        .count-display span {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .count-label {
+            color: #e9d5ff;
+            font-size: 14px;
+        }
+
+        .table-container {
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: linear-gradient(to right, #9333ea, #2563eb);
+            color: white;
+        }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: bold;
+            border: 1px solid #7c3aed;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        tbody tr:nth-child(odd) {
+            background: white;
+        }
+
+        td {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+        }
+
+        td:first-child {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #9333ea;
+        }
+
+        .currency {
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .currency-purple {
+            color: #7c3aed;
+        }
+
+        .currency-blue {
+            color: #2563eb;
+        }
+
+        .currency-green {
+            color: #15803d;
+            background: #f0fdf4;
+            font-weight: bold;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        tfoot tr:first-child {
+            background: linear-gradient(to right, #2563eb, #1d4ed8);
+            color: white;
+            font-weight: bold;
+        }
+
+        tfoot tr:last-child {
+            background: linear-gradient(to right, #334155, #0f172a);
+            color: white;
+            font-weight: bold;
+        }
+
+        .total-label {
+            text-align: right;
+            font-size: 18px;
+            padding: 12px 16px;
+        }
+
+        .total-value {
+            text-align: center;
+            font-size: 20px;
+            padding: 16px;
+        }
+
+        .grand-total-label {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .add-btn {
+            margin-top: 24px;
+            width: 100%;
+            background: linear-gradient(to right, #9333ea, #2563eb);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: linear-gradient(to right, #7e22ce, #1d4ed8);
+        }
+
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .icon-lg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .icon-md {
+            width: 24px;
+            height: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <div class="header-content">
+                    <div>
+                        <div class="header-title">
+                            <svg class="icon-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                            </svg>
+                            <h1>Nitro Works</h1>
+                        </div>
+                        <p class="header-subtitle">Incentivos Semanales</p>
+                    </div>
+                    <div class="employee-count">
+                        <div class="count-display">
+                            <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                            </svg>
+                            <span id="employeeCount">10</span>
+                        </div>
+                        <p class="count-label">Empleados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre del Empleado</th>
+                            <th>Rango</th>
+                            <th>Nivel</th>
+                            <th>Incentivo Base</th>
+                            <th>Horas Semanales</th>
+                            <th>Incentivo</th>
+                            <th>Extra</th>
+                            <th>Incentivo Total</th>
+                            <th style="text-align: center;">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeeTable"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="8" class="total-label">TOTAL EMPLEADOS</td>
+                            <td class="total-value" id="employeesTotal">0 €</td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td colspan="8" class="total-label">
+                                <div class="grand-total-label">
+                                    <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    TOTAL GENERAL
+                                </div>
+                            </td>
+                            <td class="total-value" id="grandTotal">0 €</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <button class="add-btn" onclick="addEmployee()">
+                    <svg class="icon-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    Añadir Empleado
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ranksData = {
+            'Jefatura': {
+                levels: { '0': 15000 }
+            },
+            'En pruebas': {
+                levels: { '1': 6000 }
+            },
+            'Novato': {
+                levels: { '1': 6300, '2': 6600 }
+            },
+            'Principiante': {
+                levels: { '1': 6900, '2': 7200, '3': 7500 }
+            },
+            'Avanzado': {
+                levels: { '1': 7800, '2': 8100, '3': 8400, '4': 8700 }
+            },
+            'Experto': {
+                levels: { '1': 9000, '2': 9300, '3': 9600, '4': 9900, '5': 10200 }
+            },
+            'Encargado': {
+                levels: { '1': 10500, '2': 10800, '3': 11100, '4': 11400, '5': 11700, '6': 12000 }
+            }
+        };
+
+        let employees = Array.from({ length: 10 }, (_, i) => ({
+            id: i + 1,
+            name: '',
+            rank: '',
+            level: '',
+            hours: '',
+            extra: ''
+        }));
+
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('es-ES', {
+                style: 'currency',
+                currency: 'EUR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(value);
+        }
+
+        function getBaseIncentive(employee) {
+            if (!employee.rank || !employee.level) return 0;
+            return ranksData[employee.rank].levels[employee.level];
+        }
+
+        function calculateIncentive(employee) {
+            if (!employee.rank || !employee.level) return 0;
+            const baseIncentive = getBaseIncentive(employee);
+            return baseIncentive * (parseFloat(employee.hours) || 0);
+        }
+
+        function calculateTotal(employee) {
+            const incentive = calculateIncentive(employee);
+            return incentive + (parseFloat(employee.extra) || 0);
+        }
+
+        function updateEmployee(id, field, value) {
+            const employee = employees.find(e => e.id === id);
+            if (employee) {
+                if (field === 'rank') {
+                    employee.rank = value;
+                    employee.level = '';
+                } else {
+                    employee[field] = value;
+                }
+                render();
+            }
+        }
+
+        function removeEmployee(id) {
+            employees = employees.filter(e => e.id !== id);
+            render();
+        }
+
+        function addEmployee() {
+            const newId = Math.max(...employees.map(e => e.id), 0) + 1;
+            employees.push({ id: newId, name: '', rank: '', level: '', hours: '', extra: '' });
+            render();
+        }
+
+        function render() {
+            const tbody = document.getElementById('employeeTable');
+            tbody.innerHTML = '';
+
+            employees.forEach((employee, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>
+                        <input type="text" value="${employee.name}" 
+                               onchange="updateEmployee(${employee.id}, 'name', this.value)" 
+                               placeholder="Nombre">
+                    </td>
+                    <td style="min-width: 160px;">
+                        <select onchange="updateEmployee(${employee.id}, 'rank', this.value)">
+                            <option value="">-</option>
+                            ${Object.keys(ranksData).map(rank => 
+                                `<option value="${rank}" ${employee.rank === rank ? 'selected' : ''}>${rank}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                    <td>
+                        <select onchange="updateEmployee(${employee.id}, 'level', this.value)" 
+                                ${!employee.rank ? 'disabled' : ''}>
+                            <option value="">-</option>
+                            ${employee.rank ? Object.keys(ranksData[employee.rank].levels).map(level =>
+                                `<option value="${level}" ${employee.level === level ? 'selected' : ''}>${level}</option>`
+                            ).join('') : ''}
+                        </select>
+                    </td>
+                    <td class="currency currency-purple">
+                        ${getBaseIncentive(employee) > 0 ? formatCurrency(getBaseIncentive(employee)) : '-'}
+                    </td>
+                    <td>
+                        <input type="number" value="${employee.hours}" 
+                               onchange="updateEmployee(${employee.id}, 'hours', this.value)" 
+                               placeholder="0" min="0" step="0.5">
+                    </td>
+                    <td class="currency currency-blue">
+                        ${calculateIncentive(employee) > 0 ? formatCurrency(calculateIncentive(employee)) : '-'}
+                    </td>
+                    <td>
+                        <input type="number" value="${employee.extra}" 
+                               onchange="updateEmployee(${employee.id}, 'extra', this.value)" 
+                               placeholder="0" min="0">
+                    </td>
+                    <td class="currency currency-green">
+                        ${calculateTotal(employee) > 0 ? formatCurrency(calculateTotal(employee)) : '-'}
+                    </td>
+                    <td style="text-align: center;">
+                        <button class="delete-btn" onclick="removeEmployee(${employee.id})" title="Eliminar empleado">
+                            <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                            </svg>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+
+            const employeesTotal = employees.reduce((sum, emp) => {
+                if (emp.rank !== 'Jefatura') {
+                    return sum + calculateTotal(emp);
+                }
+                return sum;
+            }, 0);
+
+            const grandTotal = employees.reduce((sum, emp) => sum + calculateTotal(emp), 0);
+
+            document.getElementById('employeesTotal').textContent = formatCurrency(employeesTotal);
+            document.getElementById('grandTotal').textContent = formatCurrency(grandTotal);
+            document.getElementById('employeeCount').textContent = employees.length;
+        }
+
+        // Inicializar cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', render);
+        } else {
+            render();
+        }
+    </script>
+</body>
+</html>
